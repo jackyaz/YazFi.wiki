@@ -1,0 +1,78 @@
+I had a spare Raspberry Pi and an Asus RT-AC68U router, and being a tinkerer, wanted to explore some of the options available to me.  After many hours of reading posts and how-to’s online, a couple of things became clear to me:
+There is a lot you can do with these two things working together; 
+A lot of very smart people have spent a lot of time developing solutions and have generously made their work and knowledge available to the public; and
+There are some common use cases for which there aren’t a lot of centralized reference guides.  
+
+My aim is to address #3 here.  With enough googling, it is possible for anyone to gather all of this information, so instead of rewriting the work others have done, my approach will be to link to the documentation and the software that I used in order to simplify the process and create a more centralized resource.  Where I have my own observations, opinions, or suggestions, I will make those clear.
+
+**To be very clear: this document is more of a reference guide than a tutorial/how-to.** While there will be some tutorial-like elements, a lot of people have put in a lot of work to share their software, firmware, scripts, and knowledge. This document is not intended to detract from any of that, but to provide my personal insight and references.  Where possible, I would highly recommend supporting the efforts of those individuals or groups by donation, links, and/or saying thanks on the various platforms in the links.
+
+With that said, let’s begin. 
+
+## Assumptions
+I am moving forward with the assumption that you already have the following:
+* An Asus router running the minimum version of [Asuswrt-Merlin](https://www.asuswrt-merlin.net/) required to work with YazFi (see Supported Models, and Firmware versions)
+* A Pi-hole supported device/docker container with [Pi-hole](https://pi-hole.net/) installed
+* A basic knowledge of the Linux command line
+* A very basic understanding of Networking (i.e. knowing what a MAC address is, and what an IP address is)
+* A willingness to break some stuff while you get this working
+
+Before you begin the following steps, this is a good time to ensure that you have a **Domain Name** set up under your **LAN->DHCP** settings if you haven’t already, as the Pi-hole will need this to be specified to recognize device names for ARP information instead of just IP addresses.  This is customizable, to a large extent. Using something simple like “lan” or “local” is pretty common.
+
+## Pointing the Router to Pi-hole DNS
+### NOTE: You should not use DNS-over-TLS (DoT) - it will hide the contents of DNS requests from the Pi-hole.  I will link to a method to use DNS over HTTPS (DoH) in the Pi-Hole at the end of this document, if you wish to use that feature.
+
+There are a few ways that you can accomplish pointing your router to the Pi-hole, depending on your use case.  If you only want a few devices to use Pi-hole, you could certainly assign their DNS manually and call it good.
+
+If you want have Pi-hole as the default DNS server, but be able to manually alter that on a per-device basis, you could either:
+* Use the Pi-hole IP address(es) in your router’s DHCP DNS Server Settings (found under **Advanced Settings** in **LAN->DHCP**)
+* Use a **DNSFilter** exception (using the _No Filter_ option) after following the instructions below
+
+### OR 
+
+You can force traffic through the Pi-hole (making exceptions, as desired) by using **DNSFilter** in your router’s settings (found under **Advanced Settings** in **LAN->DNSFilter**). There is a great guide for how to set this up [here](https://www.reddit.com/r/pihole/comments/dfm5j4/guide_for_asuswrtmerlin_users_with_screenshots/).  Exceptions can be made to bypass the filter by adding devices, by their MAC address, to the **Client List** area and setting to **No Filter** or another DNS server from the list.
+
+If you intend to assign IP reservations to any of the devices on your YazFi subnets, or have any devices that do not broadcast a hostname and cannot be configured to do so, this might be the easiest time to gather up their MAC addresses because once the devices are joined to the Guest WiFi subnet(s), they will no longer appear in the **Network Map** (as of this writing).  While there are other ways to accomplish this after joining devices to the Guest Network(s), now is probably the easiest time to do so.
+
+Next, in the Pi-hole administration interface, go to **Settings->DNS**. Under **Interface listening behavior**, select **Listen on all interfaces, permit all origins** (see [this link](https://www.snbforums.com/threads/asus-rt-ac86u-running-merlin-guest-network-setup-with-local-dns-pihole.55734/) for why), then under **Advanced DNS Settings**, check **Use Conditional Forwarding**.  Enter your router’s IP address and the domain used by your router’s DHCP settings.
+
+After completing these steps, it’s a good idea to reboot your router just to ensure that any connected devices are forced to renew their connections and network settings.
+
+If all has gone well, at this point, you are able to access the internet, and can see the traffic routing through the Pi-hole via its query logs.
+
+## Install and Setup YazFi Guest Network(s)
+
+Follow the installation and setup instructions in the ReadMe on the main YazFi github page [here](https://github.com/jackyaz/YazFi).  
+
+While it is entirely possible to set up the YazFi Guest Network via the web UI of your router, I recommend using an SSH connection and the script’s setup to do so initially.  My anecdotal experience is that it’s quicker and doesn’t take down non-guest WiFi connections like the UI does when applying settings.
+
+## A Note on IP Reservations
+
+If you intend to assign IPs or custom hostnames to clients that will be on the YazFi subnets, the appropriate place to do that will be in the file located at /jffs/configs/dnsmasq.conf.add.  These should be added here instead of /etc/dnsmasq.conf because the latter will be overwritten anytime you reboot the router. For format, refer to “dhcp-host” in the manual for dnsmasq [here](http://www.thekelleys.org.uk/dnsmasq/docs/dnsmasq-man.html).  An example usage is:
+
+Set IP reservation<br />
+dhcp-host=[DEVICE MAC ADDRESS],[DESIRED HOSTNAME],[DESIRED IP ADDRESS] 
+
+Set Hostname<br />
+dhcp-host=[DEVICE MAC ADDRESS],[DESIRED HOSTNAME]
+
+**It is a good idea to backup any settings you place here to a file located somewhere away off of your router in case you ever need to do a factory reset**
+
+## Subnet Name Resolution/ARP settings for LAN clients
+
+A final step in getting ARP resolution is to add a config file to your Pi-hole device.  Create a new file in /etc/dnsmasq.d following the naming convention as specified [here](https://discourse.pi-hole.net/t/things-you-can-do-with-dnsmasq/2595).  In my setup, all I needed to do was add the following entries to a file named _10-subnet-dns.conf_  (I’m using 3 subnets, the default 192.168.1.x, and YazFi Guest Networks192.168.2.x and 192.168.5.x):
+
+
+server=/2.168.192.in-addr.arpa/192.168.1.1<br />
+server=/5.168.192.in-addr.arpa/192.168.1.1<br />
+
+**As always, any custom files that you change should be backed up somewhere off the device.**
+
+## Completion
+
+It might be a good idea to reboot/restart both your router and Pi-hole device at this point, and if all went well, you now have your subnets set up with Pi-hole acting as the DNS server.
+
+## Further Privacy: DNS over HTTPS (DoH)
+There has been some debate regarding how much privacy DoH provides, but if you want it for all requests sent from your Pi-hole, and are OK with using Cloudflare as your name provider, I found the following guide to be extremely helpful in setting up DoH:
+[https://docs.pi-hole.net/guides/dns-over-https/](https://docs.pi-hole.net/guides/dns-over-https/)
+
