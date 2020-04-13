@@ -51,7 +51,7 @@ dhcp-host=[DEVICE MAC ADDRESS],[DESIRED HOSTNAME]
 
 _Do not include the brackets in your actual assignments._
 
-**It is a good idea to backup any settings you place here to a file located somewhere away off of your router in case you ever need to do a factory reset**
+**It is a good idea to backup any settings you place here to a file located somewhere off of your router, like on a USB stick, in case you ever need to do a factory reset**
 
 ## Subnet Name Resolution/ARP settings for LAN clients
 
