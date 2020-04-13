@@ -5,7 +5,7 @@ There are some common use cases for which there aren’t a lot of centralized re
 
 My aim is to address #3 here.  With enough googling, it is possible for anyone to gather all of this information, so instead of rewriting the work others have done, my approach will be to link to the documentation and the software that I used in order to simplify the process and create a more centralized resource.  Where I have my own observations, opinions, or suggestions, I will make those clear.
 
-**To be very clear: this document is more of a reference guide than a tutorial/how-to.** While there will be some tutorial-like elements, a lot of people have put in a lot of work to share their software, firmware, scripts, and knowledge. This document is not intended to detract from any of that, but to provide my personal insight and references.  Where possible, I would highly recommend supporting the efforts of those individuals or groups by donation, links, and/or saying thanks on the various platforms in the links.
+**To be very clear: this document is more of a reference guide than a tutorial/how-to.** While there will be some tutorial-like elements, a lot of people have put in a lot of work to share their software, firmware, scripts, and knowledge. This document is not intended to detract from any of that, but to provide references to them, and occasionally some of my personal insight.  Where possible, I would highly recommend supporting the efforts of those individuals or groups by donation, links, and/or saying thanks on the various platforms in the links.
 
 With that said, let’s begin. 
 
