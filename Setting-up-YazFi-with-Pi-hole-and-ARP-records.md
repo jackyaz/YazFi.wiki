@@ -43,11 +43,13 @@ While it is entirely possible to set up the YazFi Guest Network via the web UI o
 
 If you intend to assign IPs or custom hostnames to clients that will be on the YazFi subnets, the appropriate place to do that will be in the file located at _/jffs/configs/dnsmasq.conf.add_ from an SSH connection.  These should be added here instead of _/etc/dnsmasq.conf_ because the latter will be overwritten anytime you reboot the router. For format, refer to “dhcp-host” in the manual for dnsmasq [here](http://www.thekelleys.org.uk/dnsmasq/docs/dnsmasq-man.html).  An example usage is:
 
-Set IP reservation<br />
+Set IP reservation <br />
 dhcp-host=[DEVICE MAC ADDRESS],[DESIRED HOSTNAME],[DESIRED IP ADDRESS] 
 
 Set Hostname<br />
 dhcp-host=[DEVICE MAC ADDRESS],[DESIRED HOSTNAME]
+
+Do not include the brackets in your actual assignments.
 
 **It is a good idea to backup any settings you place here to a file located somewhere away off of your router in case you ever need to do a factory reset**
 
