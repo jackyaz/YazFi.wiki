@@ -6,7 +6,7 @@ With that said, let’s begin.
 I am moving forward with the assumption that you already have the following:
 * An Asus router running the minimum version of [Asuswrt-Merlin](https://www.asuswrt-merlin.net/) required to work with YazFi (see Supported Models, and Firmware versions)
 * A Pi-hole supported device/docker container with [Pi-hole](https://pi-hole.net/) installed
-* A basic knowledge of the Linux command line
+* A basic knowledge of the Linux command line (file structure, nano)
 * A very basic understanding of Networking (i.e. knowing what a MAC address is, and what an IP address is)
 * A willingness to break some stuff while you get this working
 
