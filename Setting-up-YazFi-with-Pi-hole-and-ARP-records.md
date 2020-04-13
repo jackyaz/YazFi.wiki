@@ -49,7 +49,7 @@ dhcp-host=[DEVICE MAC ADDRESS],[DESIRED HOSTNAME],[DESIRED IP ADDRESS]
 Set Hostname<br />
 dhcp-host=[DEVICE MAC ADDRESS],[DESIRED HOSTNAME]
 
-Do not include the brackets in your actual assignments.
+_Do not include the brackets in your actual assignments._
 
 **It is a good idea to backup any settings you place here to a file located somewhere away off of your router in case you ever need to do a factory reset**
 
