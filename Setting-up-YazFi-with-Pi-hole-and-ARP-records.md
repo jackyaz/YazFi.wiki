@@ -17,7 +17,7 @@ Before you begin the following steps, this is a good time to ensure that you hav
 ## Pointing the Router to Pi-hole DNS
 ### NOTE: You should not use DNS-over-TLS (DoT) - it will hide the contents of DNS requests from the Pi-hole.  I will link to a method to use DNS over HTTPS (DoH) in the Pi-Hole at the end of this document, if you wish to use that feature.
 
-There are a few ways that you can accomplish pointing your router to the Pi-hole, depending on your use case.  If you only want a few devices to use Pi-hole, you could certainly assign their DNS manually and call it good.
+There are a few ways that you can accomplish pointing your router to the Pi-hole, depending on your use case.  If you only want a few devices to use Pi-hole, you could certainly assign their DNS manually and call it good.  Regardless of which method you choose, you should ensure that you set the **Advertise router's IP in addition to user-specified DNS** to _No_ in the **DNS and WINS Server Setting** in the  **Advanced Settings->LAN->DHCP Server** section of your router's settings (see [this post](https://www.snbforums.com/threads/yazfi-enhanced-asuswrt-merlin-guest-wifi-inc-ssid-vpn-client.45924/page-58#post-570628))
 
 If you want have Pi-hole as the default DNS server, but be able to manually alter that on a per-device basis, you could either:
 * Use the Pi-hole IP address(es) in your router’s DHCP DNS Server Settings (found under **Advanced Settings** in **LAN->DHCP**)
