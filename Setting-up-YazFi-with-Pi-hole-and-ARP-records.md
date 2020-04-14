@@ -1,5 +1,7 @@
 **To be very clear: this document is more of a reference guide than a tutorial/how-to.** While there will be some tutorial-like elements, a lot of people have put in a lot of work to share their software, firmware, scripts, and knowledge. This document is not intended to detract from any of that, but to provide references to them, and occasionally some of my personal insight.  Where possible, I would highly recommend supporting the efforts of those individuals or groups by donation, links, and/or saying thanks on the various platforms in the links.
 
+It is also worth noting that there are likely multiple ways to accomplish what was done here, this is simply the process that I used for my network, and it worked well for me.
+
 With that said, let’s begin. 
 
 ## Assumptions
