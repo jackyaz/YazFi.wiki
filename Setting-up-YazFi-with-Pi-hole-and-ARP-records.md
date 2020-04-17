@@ -48,10 +48,10 @@ If you intend to reserve IPs or custom hostnames to clients that will be on the 
 
 #!/bin/sh
 CONFIG=$1
-# Set IP reservation <br />
+#Set IP reservation <br />
 pc_append "dhcp-host=[DEVICE MAC ADDRESS],[DESIRED HOSTNAME],[DESIRED IP ADDRESS]" $CONFIG
 
-# Set Hostname<br />
+#Set Hostname<br />
 pc_append "dhcp-host=[DEVICE MAC ADDRESS],[DESIRED HOSTNAME]" $CONFIG
 
 _Do not include the brackets in your actual assignments._
