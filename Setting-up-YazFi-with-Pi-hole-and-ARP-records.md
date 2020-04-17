@@ -41,15 +41,18 @@ Follow the installation and setup instructions in the ReadMe on the main YazFi g
 
 While it is entirely possible to set up the YazFi Guest Network via the web UI of your router, I recommend using an SSH connection and the script’s setup to do so initially.  My anecdotal experience is that it’s quicker and doesn’t take down non-guest WiFi connections like the UI does when applying settings.
 
-## A Note on IP Reservations
+## A Note on DHCP Reservations
+Firstly, it is worth noting that there is a difference between a _static IP address_ and a _DHCP reservation_.  The former is assigned at the interface level (i.e. your device's WiFi or ethernet NIC); the latter is assigned when your device _requests_ an address from the DHCP server (meaning it is not configured for a static IP), and the DHCP server has set aside an IP that it will only assign to that device.
 
-If you intend to assign IPs or custom hostnames to clients that will be on the YazFi subnets, the appropriate place to do that will be in the file located at _/jffs/configs/dnsmasq.conf.add_ from an SSH connection to your router.  These should be added here instead of _/etc/dnsmasq.conf_ because the latter will be overwritten anytime you reboot the router. For format, refer to “dhcp-host” in the manual for dnsmasq [here](http://www.thekelleys.org.uk/dnsmasq/docs/dnsmasq-man.html).  An example usage is:
+If you intend to reserve IPs or custom hostnames to clients that will be on the YazFi subnets, the appropriate place to do that will be in the file located at _/jffs/scripts/dnsmasq.postconf_ from an SSH connection to your router.  These should be added here instead of _/etc/dnsmasq.conf_ because the latter will be overwritten anytime you reboot the router. For format, refer to bonner's excellent write-up [here](https://www.snbforums.com/threads/yazfi-enhanced-asuswrt-merlin-guest-wifi-inc-ssid-vpn-client.45924/page-32#post-473403).  An example usage is:
 
-Set IP reservation <br />
-dhcp-host=[DEVICE MAC ADDRESS],[DESIRED HOSTNAME],[DESIRED IP ADDRESS] 
+#!/bin/sh
+CONFIG=$1
+# Set IP reservation <br />
+pc_append "dhcp-host=[DEVICE MAC ADDRESS],[DESIRED HOSTNAME],[DESIRED IP ADDRESS]" $CONFIG
 
-Set Hostname<br />
-dhcp-host=[DEVICE MAC ADDRESS],[DESIRED HOSTNAME]
+# Set Hostname<br />
+pc_append "dhcp-host=[DEVICE MAC ADDRESS],[DESIRED HOSTNAME]" $CONFIG
 
 _Do not include the brackets in your actual assignments._
 
