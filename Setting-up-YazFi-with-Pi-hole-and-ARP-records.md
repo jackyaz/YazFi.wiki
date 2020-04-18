@@ -72,7 +72,7 @@ server=/5.168.192.in-addr.arpa/192.168.1.1<br />
 
 **As always, any custom files that you change should be backed up somewhere off the device.**
 
-So what, exactly, does this step do?  It tells your DNS server (Pi-hole) that it should have access to specific subnets (note the subnet values are IP address in reverse, e.g. /2.168.192 examines the full 192.168.2.X range's ARP records from the router's address).  In my environment, I was unable to perform reverse DNS lookups (nslookup [IP Address]) without doing this, and my Pi-hole's query log and "Top Clients" graphs only showed IP addresses, and not hostnames.
+So what, exactly, does this step do?  It tells your DNS server (Pi-hole) that it should have access to specific subnets (note the subnet values are IP address in reverse, e.g. /2.168.192 examines the full 192.168.2.X range's ARP records from the router's address).  In my environment, I was unable to perform reverse DNS lookups (_nslookup [IP Address]_) without doing this, and my Pi-hole's query log and "Top Clients" graphs only showed IP addresses, and not hostnames.
 
 ## Completion
 
