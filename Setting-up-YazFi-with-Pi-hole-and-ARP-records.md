@@ -62,13 +62,17 @@ _Do not include the brackets in your actual assignments._
 
 ## Subnet Name Resolution/ARP settings for LAN clients
 
-A final step in getting ARP resolution is to add a config file to your Pi-hole device.  Create a new file in /etc/dnsmasq.d following the naming convention as specified [here](https://discourse.pi-hole.net/t/things-you-can-do-with-dnsmasq/2595).  In my setup, all I needed to do was add the following entries to a file named _10-subnet-dns.conf_  (I’m using 3 subnets, the default 192.168.1.x, and YazFi Guest Networks 192.168.2.x and 192.168.5.x):
+A final step in getting ARP resolution is to add a config file to your Pi-hole device.  This step is optional, and may not be necessary in your network environment.  It was in mine, but others have reported everything working fine without following this next step.
+
+Create a new file in /etc/dnsmasq.d following the naming convention as specified [here](https://discourse.pi-hole.net/t/things-you-can-do-with-dnsmasq/2595).  In my setup, all I needed to do was add the following entries to a file named _10-subnet-dns.conf_  (I’m using 3 subnets, the default 192.168.1.x, and YazFi Guest Networks 192.168.2.x and 192.168.5.x):
 
 
 server=/2.168.192.in-addr.arpa/192.168.1.1<br />
 server=/5.168.192.in-addr.arpa/192.168.1.1<br />
 
 **As always, any custom files that you change should be backed up somewhere off the device.**
+
+So what, exactly, does this step do?  It tells your DNS server (Pi-hole) that it should have access to specific subnets (note the subnet values are IP address in reverse, e.g. /2.168.192 examines the full 192.168.2.X range's ARP records from the router's address).  In my environment, I was unable to perform reverse DNS lookups (nslookup [IP Address]) without doing this, and my Pi-hole's query log and "Top Clients" graphs only showed IP addresses, and not hostnames.
 
 ## Completion
 
