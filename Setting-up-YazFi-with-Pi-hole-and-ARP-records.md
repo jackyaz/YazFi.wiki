@@ -51,10 +51,10 @@ These entries should be added here instead of _/etc/dnsmasq.conf_ because the la
 #!/bin/sh
 CONFIG=$1
 #Set IP reservation <br />
-pc_append "dhcp-host=[DEVICE MAC ADDRESS],[DESIRED HOSTNAME],[DESIRED IP ADDRESS]" $CONFIG
+pc_append "dhcp-host=[CLIENT MAC ADDRESS],[DESIRED HOSTNAME],[DESIRED IP ADDRESS]" $CONFIG
 
 #Set Hostname<br />
-pc_append "dhcp-host=[DEVICE MAC ADDRESS],[DESIRED HOSTNAME]" $CONFIG
+pc_append "dhcp-host=[CLIENT MAC ADDRESS],[DESIRED HOSTNAME]" $CONFIG
 
 _Do not include the brackets in your actual assignments._
 
