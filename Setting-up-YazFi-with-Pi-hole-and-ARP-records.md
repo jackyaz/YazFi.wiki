@@ -48,8 +48,8 @@ If you intend to use reserved IPs and/or custom hostnames to clients that will b
 
 These entries should be added here instead of _/etc/dnsmasq.conf_ because the latter will be overwritten anytime you reboot the router. For format and instructions, refer to bonner's excellent write-up [here](https://www.snbforums.com/threads/yazfi-enhanced-asuswrt-merlin-guest-wifi-inc-ssid-vpn-client.45924/page-32#post-473403).  An example usage is:
 
-#!/bin/sh
-CONFIG=$1
+#!/bin/sh <br />
+CONFIG=$1 <br />
 #Set IP reservation <br />
 pc_append "dhcp-host=[MAC ADDRESS],[DESIRED HOSTNAME],[DESIRED IP ADDRESS]" $CONFIG
 
@@ -62,7 +62,7 @@ _Do not include the brackets in your actual assignments._
 
 ## Subnet Name Resolution/ARP settings for LAN clients
 
-A final step in getting ARP resolution is to add a config file to your Pi-hole device.  Create a new file in /etc/dnsmasq.d following the naming convention as specified [here](https://discourse.pi-hole.net/t/things-you-can-do-with-dnsmasq/2595).  In my setup, all I needed to do was add the following entries to a file named _10-subnet-dns.conf_  (I’m using 3 subnets, the default 192.168.1.x, and YazFi Guest Networks192.168.2.x and 192.168.5.x):
+A final step in getting ARP resolution is to add a config file to your Pi-hole device.  Create a new file in /etc/dnsmasq.d following the naming convention as specified [here](https://discourse.pi-hole.net/t/things-you-can-do-with-dnsmasq/2595).  In my setup, all I needed to do was add the following entries to a file named _10-subnet-dns.conf_  (I’m using 3 subnets, the default 192.168.1.x, and YazFi Guest Networks 192.168.2.x and 192.168.5.x):
 
 
 server=/2.168.192.in-addr.arpa/192.168.1.1<br />
