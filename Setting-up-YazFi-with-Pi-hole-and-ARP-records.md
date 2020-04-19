@@ -42,12 +42,12 @@ Follow the installation and setup instructions in the ReadMe on the main YazFi g
 While it is entirely possible to set up the YazFi Guest Network via the web UI of your router, I recommend using an SSH connection and the script’s setup to do so initially.  My anecdotal experience is that it’s quicker and doesn’t take down non-guest WiFi connections like the UI does when applying settings.
 
 ## A Note on DHCP Reservations
-Firstly, it is worth noting that there is a difference between a _static IP address_ and a _DHCP reservation_.  The former is set at the client interface level (i.e. your device's WiFi or ethernet NIC); the latter is assigned when your device _requests_ an address from the DHCP server (meaning it is not independently aware of a set IP address, it's merely asking the DHCP server for one), and the DHCP server has set aside an IP that it will only assign to that interface's MAC address.
+Firstly, it is worth noting that there is a difference between a _static IP address_ and a _DHCP reservation_.  The former is set at the client interface level (i.e. your device's WiFi or ethernet NIC); the latter is assigned when your device _requests_ any address from the DHCP server (meaning it is not independently aware of a set IP address, it's merely asking the DHCP server for one), and the DHCP server has set aside an IP that it will only assign to that interface's MAC address.
 
 If you intend to use reserved IPs and/or custom hostnames to clients that will be on the YazFi subnets, the appropriate place to do that will be in the file located at _/jffs/scripts/dnsmasq.postconf_ from an SSH connection to your router (you will likely need to create this file using a text editor like nano, vi, etc.), and **ensure that it is set to allow execution once done editing it by entering the command "_chmod 0755 /jffs/scripts/dnsmasq.postconf_" in the SSH connection's command line**.  
 
 These entries should be added here instead of _/etc/dnsmasq.conf_ because the latter will be overwritten anytime you reboot the router. For format and instructions, refer to bonner's excellent write-up [here](https://www.snbforums.com/threads/yazfi-enhanced-asuswrt-merlin-guest-wifi-inc-ssid-vpn-client.45924/page-32#post-473403).  An example usage is:
-
+```
 #!/bin/sh <br />
 CONFIG=$1 <br />
 #Set IP reservation <br />
@@ -55,7 +55,7 @@ pc_append "dhcp-host=[MAC ADDRESS],[DESIRED HOSTNAME],[DESIRED IP ADDRESS]" $CON
 
 #Set Hostname<br />
 pc_append "dhcp-host=[MAC ADDRESS],[DESIRED HOSTNAME]" $CONFIG
-
+```
 _Do not include the brackets in your actual assignments._
 
 **It is a good idea to backup any settings you place here to a file located somewhere off of your router, like on a USB stick, in case you ever need to do a factory reset**
@@ -66,10 +66,10 @@ A final step in getting ARP resolution is to add a config file to your Pi-hole d
 
 Create a new file in /etc/dnsmasq.d following the naming convention as specified [here](https://discourse.pi-hole.net/t/things-you-can-do-with-dnsmasq/2595).  In my setup, all I needed to do was add the following entries to a file named _10-subnet-dns.conf_  (I’m using 3 subnets, the default 192.168.1.x, and YazFi Guest Networks 192.168.2.x and 192.168.5.x):
 
-
+```
 server=/2.168.192.in-addr.arpa/192.168.1.1<br />
 server=/5.168.192.in-addr.arpa/192.168.1.1<br />
-
+```
 **As always, any custom files that you change should be backed up somewhere off the device.**
 
 So what, exactly, does this step do?  It tells your DNS server (Pi-hole) that it should have access to specific subnets (note the subnet values are IP address in reverse, e.g. /2.168.192 examines the full 192.168.2.X range's ARP records from the router's address).  In my environment, I was unable to perform reverse DNS lookups (_nslookup [IP Address]_) without either doing this, or writing out an exhaustive list with an entry per device, and my Pi-hole's query log and "Top Clients" graphs only showed IP addresses, and not hostnames.
