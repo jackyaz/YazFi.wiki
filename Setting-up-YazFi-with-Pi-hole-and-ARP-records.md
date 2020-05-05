@@ -69,8 +69,8 @@ A final step in getting ARP resolution for _IP Reservations_ is to add a config 
 Create a new file in /etc/dnsmasq.d following the naming convention as specified [here](https://discourse.pi-hole.net/t/things-you-can-do-with-dnsmasq/2595).  In my setup, all I needed to do was add the following entries to a file named _10-subnet-dns.conf_  (I’m using 3 subnets, the default 192.168.1.x, and YazFi Guest Networks 192.168.2.x and 192.168.5.x):
 
 ```
-server=/2.168.192.in-addr.arpa/192.168.1.1<br />
-server=/5.168.192.in-addr.arpa/192.168.1.1<br />
+server=/2.168.192.in-addr.arpa/192.168.1.1
+server=/5.168.192.in-addr.arpa/192.168.1.1
 ```
 **As always, any custom files that you change should be backed up somewhere off the device.**
 
