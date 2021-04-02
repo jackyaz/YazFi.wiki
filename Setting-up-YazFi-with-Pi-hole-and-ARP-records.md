@@ -80,7 +80,14 @@ So what, exactly, does this step do?  It tells your DNS server (Pi-hole) that it
 
 It might be a good idea to reboot/restart both your router and Pi-hole device at this point, and if all went well, you now have your subnets set up with Pi-hole acting as the DNS server.
 
-## Further Privacy: DNS over HTTPS (DoH)
+## Further Privacy: 
+DNS over HTTPS (DoH)
 There has been some debate regarding how much privacy DoH provides, but if you want it for all requests sent from your Pi-hole, and are OK with using Cloudflare as your name provider, I found the following guide to be extremely helpful in setting up DoH:
 [https://docs.pi-hole.net/guides/dns-over-https/](https://docs.pi-hole.net/guides/dns-over-https/)
-
+DoH or Dnscrypt (dnscrypt-proxy 2):
+[https://github.com/pi-hole/pi-hole/wiki/DNSCrypt-2.0](https://github.com/pi-hole/pi-hole/wiki/DNSCrypt-2.0)
+Unbound:
+More documentation explains how to setup with Unbound.
+[https://docs.pi-hole.net/guides/dns/unbound/](https://docs.pi-hole.net/guides/dns/unbound/)
+Stubby(DoT):
+Install stubby stub resolver **opkg install stubby** . Configure the .yml file with a listening address and port that Pi-Hole can use along with your favorite DoT servers. (There are several guides across google for compiling stubby for those who wish to have the latest version.) 
