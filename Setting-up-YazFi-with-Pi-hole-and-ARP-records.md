@@ -95,4 +95,4 @@ More documentation explains how to setup with Unbound.
 [https://docs.pi-hole.net/guides/dns/unbound/](https://docs.pi-hole.net/guides/dns/unbound/)
 
 Stubby(DoT):
-Install stubby stub resolver **opkg install stubby** . Configure the .yml file with a listening address and port that Pi-Hole can use along with your favorite DoT servers. (There are several guides across google for compiling stubby for those who wish to have the latest version.) 
+Install stubby stub resolver **sudo apt install stubby** . Configure the .yml file with a listening address and port that Pi-Hole can use along with your favorite DoT servers. (There are several guides across google for compiling stubby for those who wish to have the latest version.) 
