@@ -51,6 +51,7 @@ If you intend to use reserved IPs and/or custom hostnames to clients that will b
 These entries should be added here instead of _/etc/dnsmasq.conf_ because the latter will be overwritten anytime you reboot the router. For format and instructions, refer to bennor's excellent write-up [here](https://www.snbforums.com/threads/yazfi-enhanced-asuswrt-merlin-guest-wifi-inc-ssid-vpn-client.45924/page-32#post-473403).  An example usage is:
 ```
 #!/bin/sh
+source /usr/sbin/helper.sh
 CONFIG=$1
 #Set IP reservation
 pc_append "dhcp-host=[MAC ADDRESS],[DESIRED HOSTNAME],[DESIRED IP ADDRESS]" $CONFIG
