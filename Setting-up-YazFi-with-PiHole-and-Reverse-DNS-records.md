@@ -63,9 +63,9 @@ _Do not include the brackets in your actual assignments._
 
 **It is a good idea to backup any settings you place here to a file located somewhere off of your router, like on a USB stick, in case you ever need to do a factory reset**
 
-## Subnet Name Resolution/ARP settings for LAN clients
+## Subnet Name Resolution/rDNS settings for LAN clients
 
-A final step in getting ARP resolution for _IP Reservations_ is to add a config file to your Pi-hole device.  This step is optional, and may not be necessary in your network environment.  It was in mine in order to get reverse DNS lookups and host names to appear instead of IP addresses to appear in Pi-hole's logs, but others have reported everything working fine without following this next step.
+A final step in getting rDNS (reverse DNS) resolution for _IP Reservations_ is to add a config file to your Pi-hole device.  This step is optional, and may not be necessary in your network environment.  It was in mine in order to get reverse DNS lookups and host names to appear instead of IP addresses to appear in Pi-hole's logs, but others have reported everything working fine without following this next step.
 
 Create a new file in /etc/dnsmasq.d following the naming convention as specified [here](https://discourse.pi-hole.net/t/things-you-can-do-with-dnsmasq/2595).  In my setup, all I needed to do was add the following entries to a file named _10-subnet-dns.conf_  (I’m using 3 subnets, the default 192.168.1.x, and YazFi Guest Networks 192.168.2.x and 192.168.5.x):
 
